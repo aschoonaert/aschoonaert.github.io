@@ -9,7 +9,7 @@ Built with the [AcademicPages](https://github.com/academicpages/academicpages.gi
 - `_config.yml`: site settings and the sidebar profile
 - `_data/navigation.yml`: top menu links
 - `_pages/`: standalone pages (`about.md` is the home page, `cv.md` the CV)
-- `_publications/`, `_talks/`, `_teaching/`: one Markdown file per item (create the folder when adding the first one, then re-enable its link in `_data/navigation.yml`)
+- `_publications/`, `_talks/`, `_teaching/`: one Markdown file per item (create the folder when adding the first one)
 - `files/`: PDFs and other downloads, served at `/files/<name>`
 - `markdown_generator/`: scripts that generate publication/talk files from a TSV or BibTeX file
 
