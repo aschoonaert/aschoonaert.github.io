@@ -399,3 +399,22 @@
   font-size: $type-size-6;
   text-transform: uppercase;
 }
+
+/*
+   No sidebar (author_profile: false)
+   The page/archive is then the first element of #main: centre it instead of
+   leaving the sidebar's empty column on the left.
+   ========================================================================== */
+
+#main > .page:first-child,
+#main > .archive:first-child {
+  @include breakpoint($large) {
+    float: none;
+    width: 100%;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
