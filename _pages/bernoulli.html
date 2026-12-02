@@ -25,48 +25,55 @@ author_profile: false
   }
   .bernoulli-legend {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35em 1em;
+    grid-template-rows: repeat(3, auto); grid-auto-flow: column; /* filled column-wise like matplotlib */
     list-style: none; margin: 0.8em 0; padding: 0; font-size: 0.8em;
   }
   .bernoulli-legend li { display: flex; align-items: center; gap: 0.5em; margin: 0; }
   .bernoulli-legend .swatch { flex: none; width: 1.6em; height: 0.9em; border: 1px solid rgba(0,0,0,.15); }
+  .bernoulli-legend svg.swatch { border: none; }
   .bernoulli-sliders { display: grid; grid-template-columns: auto 1fr 3.5em; gap: 0.4em 0.8em; align-items: center; font-size: 0.9em; }
   .bernoulli-sliders label { font-family: "STIX Two Text", "Times New Roman", Times, serif; font-style: italic; }
   .bernoulli-sliders input[type="range"] { width: 100%; margin: 0; }
   .bernoulli-sliders output { font-variant-numeric: tabular-nums; text-align: right; }
   @media (max-width: 480px) {
-    .bernoulli-legend { grid-template-columns: 1fr; }
+    .bernoulli-legend { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
   }
 </style>
 
 <p>
-  Regions of comparability between \(X\) and \(X'\) with respect to \(Y\) under the Csiszár order,
-  for Bernoulli random variables \(X, X', Y\). The reference point \(A' = (p', r')\), with
-  \(p' = \mathbb{P}(X' = 1)\) and \(r' = \mathbb{P}(X' = Y = 1)\), can be moved with the sliders or by
-  clicking and dragging in the figure.
+  Comparison of Bernoulli random variables \(X\) and \(X'\) with respect to \(Y\) for the Csiszár
+  order \(\succcurlyeq_\mathrm{Cz}\). Each point \(A = (p, r)\) of the admissible domain is coloured
+  according to how \(X\) compares with the reference variable \(X'\), represented by the point
+  \(A' = (p', r')\). Move \(A'\) with the sliders or by clicking and dragging in the figure.
 </p>
 
 <div class="bernoulli-visualisation">
-  <div class="bernoulli-title" aria-live="polite"></div>
+  <div class="bernoulli-title">
+    \(q = \mathbb{P}(Y = 1)\),&nbsp; \(p' = \mathbb{P}(X' = 1)\),&nbsp;
+    \(r' = \mathbb{P}(X' = Y = 1)\),&nbsp; \(A' = (p', r')\)
+  </div>
   <svg class="bernoulli-plot" role="img" aria-label="Regions of comparability in the (p, r) plane"></svg>
 
   <ul class="bernoulli-legend">
-    <li><span class="swatch" style="background: blue"></span><span>\(C^+\) : \(S_f(X,Y) \geq S_f(X',Y)\ \forall f\)</span></li>
-    <li><span class="swatch" style="background: green"></span><span>\(C^-\) : \(S_f(X,Y) \leq S_f(X',Y)\ \forall f\)</span></li>
+    <li><span class="swatch" style="background: blue"></span><span>\(C^+\) : \(X \succcurlyeq_\mathrm{Cz} X'\) w.r.t. \(Y\)</span></li>
+    <li><span class="swatch" style="background: green"></span><span>\(C^-\) : \(X \preccurlyeq_\mathrm{Cz} X'\) w.r.t. \(Y\)</span></li>
     <li><span class="swatch" style="background: red"></span><span>Non-comparable</span></li>
     <li><span class="swatch" style="background: lightgray"></span><span>Outside the admissible Bernoulli domain</span></li>
+    <li><svg class="swatch" viewBox="-12 -8 24 16" aria-hidden="true"><polygon fill="black" points="0,-7 1.9,-2.6 6.7,-2.2 3.1,1 4.1,5.7 0,3.2 -4.1,5.7 -3.1,1 -6.7,-2.2 -1.9,-2.6"/></svg><span>Symmetric of \(A'\) : \((1 - p',\, q - r')\)</span></li>
+    <li><svg class="swatch" viewBox="-12 -8 24 16" aria-hidden="true"><polygon fill="black" points="0,-5.5 5.5,0 0,5.5 -5.5,0"/></svg><span>\(A''\) and its symmetric</span></li>
   </ul>
 
   <div class="bernoulli-sliders">
     <label for="bv-q">q</label>
-    <input id="bv-q" name="q" type="range" min="0" max="1" step="0.001">
+    <input id="bv-q" name="q" type="range" min="0" max="1" step="0.01">
     <output for="bv-q"></output>
 
     <label for="bv-p">p′</label>
-    <input id="bv-p" name="p" type="range" min="0" max="1" step="0.001">
+    <input id="bv-p" name="p" type="range" min="0" max="1" step="0.01">
     <output for="bv-p"></output>
 
     <label for="bv-r">r′</label>
-    <input id="bv-r" name="r" type="range" step="any">
+    <input id="bv-r" name="r" type="range" step="0.01">
     <output for="bv-r"></output>
   </div>
 </div>
@@ -75,4 +82,4 @@ author_profile: false
   See <a href="{{ base_path }}/publication/2026-11-19-csiszar-order-ranking-input-variables">The Csiszár order for ranking the importance of input random variables</a>.
 </p>
 
-<script src="{{ base_path }}/assets/js/bernoulli.js"></script>
+<script src="{{ base_path }}/assets/js/bernoulli.js?v=2"></script>
